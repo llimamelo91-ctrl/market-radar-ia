@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Radar IA – Análise de preços e mercado</title>
+<meta name="description" content="Ferramenta de uso pessoal para pesquisar preços, comparar anúncios e analisar oportunidades no Mercado Livre usando a API oficial.">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--text:#14213d;--muted:#566176;--blue:#1d5fd1;--green:#12805c;--line:#dbe2ec}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1625;--card:#162136;--text:#e8edf6;--muted:#9aa7bd;--blue:#6ea0ff;--green:#4cc79a;--line:#26344d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:clamp(2rem,6vw,2.8rem);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:40px 0 12px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:1.15rem;color:var(--muted)}
+.status{display:inline-block;border:1px solid var(--line);border-left:4px solid var(--blue);background:var(--card);padding:8px 14px;border-radius:6px;margin:16px 0 0;font-size:.95rem}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.card h3{margin:0 0 4px;font-size:1rem;color:var(--blue)}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+ul{padding-left:20px;margin:0}li{margin-bottom:6px}
+.ok{color:var(--green);font-weight:600}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>Market Radar IA</h1>
+  <p class="lead">Ferramenta de uso pessoal para pesquisar preços, comparar anúncios e analisar oportunidades de venda no Mercado Livre.</p>
+  <span class="status">Projeto em desenvolvimento. Ainda não está aberto ao público.</span>
+
+  <h2>O que o projeto faz</h2>
+  <div class="grid">
+    <div class="card"><h3>Pesquisa de produtos</h3><p>Consulta anúncios por nome, categoria, marca e faixa de preço.</p></div>
+    <div class="card"><h3>Comparador de preços</h3><p>Compara anúncios do mesmo produto: menor, médio e maior preço.</p></div>
+    <div class="card"><h3>Histórico de preços</h3><p>Guarda os preços coletados a partir da primeira consulta, sem dados retroativos inventados.</p></div>
+    <div class="card"><h3>Pontuação de oportunidade</h3><p>Nota de 0 a 100 com explicação de cada critério e aviso quando faltam dados.</p></div>
+    <div class="card"><h3>Cálculo de rentabilidade</h3><p>Simula lucro para afiliado e para revenda, com taxas informadas pelo próprio usuário.</p></div>
+    <div class="card"><h3>Materiais de divulgação</h3><p>Textos e artes a partir de modelos locais, usando só informações do anúncio.</p></div>
+  </div>
+
+  <h2>Como usa a API do Mercado Livre</h2>
+  <ul>
+    <li>Usa somente a API oficial, dentro das permissões concedidas ao aplicativo.</li>
+    <li>Não faz raspagem de páginas nem contorna limites de requisições.</li>
+    <li>Guarda respostas em cache e limita a frequência das consultas.</li>
+    <li>Credenciais ficam apenas no servidor, nunca no navegador.</li>
+    <li>Não publica anúncios, não altera dados de contas e não acessa dados privados de terceiros.</li>
+  </ul>
+
+  <h2>Transparência dos dados</h2>
+  <ul>
+    <li>Dados que a API não fornece aparecem como <span class="ok">indisponíveis</span>, nunca como números simulados.</li>
+    <li>Quantidade de avaliações não é apresentada como quantidade de vendas.</li>
+    <li>Descontos só são exibidos como comprovados quando existe histórico próprio de preços.</li>
+    <li>A ferramenta não promete vendas nem lucros.</li>
+  </ul>
+
+  <h2>Tecnologia</h2>
+  <p>Aplicação web em React e TypeScript, com banco de dados PostgreSQL e autenticação no Supabase. Acesso por navegador, em computador e celular.</p>
+
+  <footer>Market Radar IA · Projeto pessoal, sem fins de redistribuição de dados do Mercado Livre.</footer>
+</main>
+</body>
+</html>
