@@ -1,0 +1,9 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+body { background:#16171d; color:#e4e4e7; }
+.input { @apply w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm outline-none focus:border-violet-500; }
+.btn { @apply rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white hover:bg-violet-500 disabled:opacity-50; }
+.btn2 { @apply rounded-lg border border-zinc-700 px-3 py-1.5 text-xs text-zinc-300 hover:bg-zinc-800 disabled:opacity-50; }
+@keyframes capPop { from { transform: scale(.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes capFade { from { opacity: 0; } to { opacity: 1; } }
+.cap-pop { animation: capPop .15s ease-out; }
+.cap-fade { animation: capFade .2s ease-out; }
